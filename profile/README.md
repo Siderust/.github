@@ -1,49 +1,121 @@
 <div align="center">
+  <a href="https://siderust.org">
+    <img src="https://raw.githubusercontent.com/Siderust/siderust.github.io/main/public/logo.webp" alt="Siderust" width="680">
+  </a>
 
-# Siderust
+  <h1>Siderust</h1>
 
-**Rust libraries for precise astronomy, astrodynamics, ephemerides, coordinate systems, and satellite engineering.**
+  <p><strong>Mission-grade astronomy and orbit analysis in Rust.</strong></p>
 
-Type-safe units. Explicit reference frames. Scientific time. Reproducible numerics.
+  <p>
+    Type-safe units · explicit reference frames · scientific time · reproducible numerics
+  </p>
 
-<p>
-  <a href="https://siderust.org"><img alt="Website" src="https://img.shields.io/badge/siderust.org-111827?style=flat-square&logo=firefox-browser&logoColor=white"></a>
-  <a href="https://github.com/Siderust"><img alt="GitHub organization" src="https://img.shields.io/badge/GitHub-Siderust-111827?style=flat-square&logo=github&logoColor=white"></a>
-  <a href="https://crates.io/search?q=siderust"><img alt="Crates.io packages" src="https://img.shields.io/badge/crates.io-packages-b7410e?style=flat-square&logo=rust&logoColor=white"></a>
-  <a href="https://docs.rs/siderust"><img alt="docs.rs" src="https://img.shields.io/badge/docs.rs-siderust-0f172a?style=flat-square&logo=readthedocs&logoColor=white"></a>
-  <a href="https://github.com/orgs/Siderust/discussions"><img alt="Discussions" src="https://img.shields.io/badge/discussions-open-1f2937?style=flat-square&logo=github&logoColor=white"></a>
-</p>
-
+  <p>
+    <a href="https://siderust.org"><img alt="Website" src="https://img.shields.io/badge/website-siderust.org-f97316?style=for-the-badge"></a>
+    <a href="https://github.com/Siderust"><img alt="GitHub organization" src="https://img.shields.io/badge/github-Siderust-111827?style=for-the-badge&logo=github"></a>
+    <a href="https://crates.io/search?q=siderust"><img alt="Crates.io" src="https://img.shields.io/badge/crates.io-packages-b7410e?style=for-the-badge&logo=rust"></a>
+    <a href="https://docs.rs/siderust"><img alt="docs.rs" src="https://img.shields.io/badge/docs.rs-siderust-0f172a?style=for-the-badge&logo=docs.rs"></a>
+  </p>
 </div>
 
 ---
 
 ## What Siderust is
 
-Siderust is an open-source scientific-computing ecosystem for engineers, researchers, and maintainers building orbit-analysis tools, observatory software, satellite workflows, simulations, and reproducible research pipelines in Rust.
+Siderust is a scientific-computing ecosystem for astronomy, astrodynamics, ephemerides, observatory tooling, satellite workflows, and reproducible research pipelines.
 
-The stack is built around a simple rule: **scientific meaning should be visible in code**. Units, epochs, time scales, reference frames, centers, and coordinate semantics are modeled explicitly instead of being carried as comments beside raw floating-point values.
+The project is built around one rule: **scientific meaning should be visible in code**. Units, epochs, time scales, reference frames, centers, and coordinate semantics are modeled explicitly instead of being carried as comments beside raw floating-point values.
 
-| Principle | What it means in practice |
-|---|---|
-| Compile-time intent | Quantities, frames, centers, and time concepts are represented by types wherever practical. |
-| Composable crates | Numerics, quantities, time, geometry, dynamics, and astronomy live in focused libraries that can be used independently. |
-| Rust source of truth | C++, Python, JavaScript, and WASM front-ends adapt the Rust model instead of reimplementing it. |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### Typed physics
+
+Physical quantities use unit-aware types, so code can distinguish kilometers, meters, seconds, Julian dates, degrees, radians, optical depth, airmass, albedo, and other domain values.
+
+</td>
+<td width="33%" valign="top">
+
+### Frame-aware geometry
+
+Coordinates carry their center and frame in the type system. Geocentric, heliocentric, inertial, Earth-fixed, topocentric, and mission frames are not anonymous vectors.
+
+</td>
+<td width="33%" valign="top">
+
+### Orbit-ready numerics
+
+Ephemerides, altitude windows, Moon/Sun events, Keplerian tools, Lambert transfers, SGP4-oriented workflows, and POD experiments live in one coherent stack.
+
+</td>
+</tr>
+</table>
+
+---
+
+## A first calculation
+
+Compute Mars' position from a real UTC epoch and keep the time-scale conversion explicit:
+
+```bash
+cargo add siderust chrono
+```
+
+```rust
+use chrono::prelude::*;
+use siderust::{
+    bodies::Mars,
+    time::{JD, JulianDate, TT, Time, UTC},
+};
+
+fn main() {
+    let epoch: JulianDate = Time::<UTC>::from_chrono(Utc::now())
+        .to::<TT>()
+        .to::<JD>();
+
+    let mars = Mars::vsop87e(epoch);
+
+    println!("{mars:?}");
+}
+```
+
+The important part is not the syntax. It is the contract: the epoch has a time scale, the result is a typed astronomical state, and downstream code does not have to guess what a bare `f64` means.
+
+---
+
+## Run something more concrete
+
+```bash
+# Night and twilight windows for an observing site
+cargo run --example 06_night_events
+
+# Visibility of Sirius under altitude + azimuth constraints
+cargo run --example 09_star_observability
+
+# Heliocentric Earth → Mars Lambert transfer
+cargo run --example 16_lambert_earth_to_mars
+
+# TLE / SGP4-oriented satellite propagation example
+cargo run --example 17_sgp4_from_tle
+```
 
 ---
 
 ## Ecosystem
 
-### Core Rust crates
-
 | Project | Role | Links |
 |---|---|---|
-| `siderust` | Astronomy, ephemerides, observation workflows, coordinate transforms, altitude searches, and satellite-facing APIs. | [repo](https://github.com/Siderust/siderust) · [docs](https://docs.rs/siderust) · [crate](https://crates.io/crates/siderust) |
+| `siderust` | Astronomy, ephemerides, observation workflows, coordinate transforms, event searches, and satellite-facing APIs. | [repo](https://github.com/Siderust/siderust) · [docs](https://docs.rs/siderust) · [crate](https://crates.io/crates/siderust) |
 | `qtty` | Unit-safe physical quantities, dimensions, conversions, and constants. | [repo](https://github.com/Siderust/qtty) · [docs](https://docs.rs/qtty) · [crate](https://crates.io/crates/qtty) |
 | `affn` | Affine geometry with typed reference frames, centers, vectors, positions, rotations, translations, and isometries. | [repo](https://github.com/Siderust/affn) · [docs](https://docs.rs/affn) · [crate](https://crates.io/crates/affn) |
-| `tempoch` | Scientific time primitives: epochs, durations, Julian dates, MJD, UTC, TAI, GPS, and related conversions. | [repo](https://github.com/Siderust/tempoch) · [docs](https://docs.rs/tempoch) · [crate](https://crates.io/crates/tempoch) |
-| `keplerian` | Domain-neutral two-body dynamics, anomaly solvers, conic elements, propagation, Lambert solving, and transfer helpers. | [repo](https://github.com/Siderust/keplerian) |
+| `tempoch` | Scientific time primitives: epochs, durations, Julian dates, MJD, UTC, TAI, GPS, TT, and related conversions. | [repo](https://github.com/Siderust/tempoch) · [docs](https://docs.rs/tempoch) · [crate](https://crates.io/crates/tempoch) |
+| `keplerian` | Two-body dynamics, orbital elements, anomaly solvers, propagation, Lambert solving, and transfer helpers. | [repo](https://github.com/Siderust/keplerian) |
 | `cheby` | Chebyshev interpolation, approximation, series evaluation, quadrature, and spectral numerical primitives. | [repo](https://github.com/Siderust/cheby) · [docs](https://docs.rs/cheby) · [crate](https://crates.io/crates/cheby) |
+| `principia` | Dynamics and force-model primitives. | [repo](https://github.com/Siderust/principia) |
+| `optica` | Photometry and optics primitives. | [repo](https://github.com/Siderust/optica) |
+| `siderust-archive` | Scientific datasets, manifests, checksums, provenance, and generated coefficient snapshots. | [repo](https://github.com/Siderust/siderust-archive) |
 
 ### Bindings and front-ends
 
@@ -53,60 +125,62 @@ The stack is built around a simple rule: **scientific meaning should be visible 
 | Python | [`siderust-py`](https://github.com/Siderust/siderust-py), [`qtty-py`](https://github.com/Siderust/qtty-py), [`tempoch-py`](https://github.com/Siderust/tempoch-py) |
 | JavaScript / WASM | [`siderust-js`](https://github.com/Siderust/siderust-js), [`qtty-js`](https://github.com/Siderust/qtty-js), [`tempoch-js`](https://github.com/Siderust/tempoch-js) |
 
-### Public resources
-
-| Resource | Link |
-|---|---|
-| Website | <https://siderust.org> |
-| Project index | <https://siderust.org/en/projects/> |
-| Benchmarks | <https://siderust.org/en/benchmarks/> |
-| Rust packages | <https://crates.io/search?q=siderust> |
-| Discussions | <https://github.com/orgs/Siderust/discussions> |
-
 ---
 
-## How the crates fit together
+## How the stack fits together
 
 ```text
 siderust
-  astronomy · ephemerides · observations · satellites
+  astronomy · ephemerides · observations · events · satellites · POD
 
   uses:
-    tempoch     scientific time, epochs, calendars, durations
-    affn        typed frames, centers, positions, vectors, transforms
-    keplerian   two-body dynamics, elements, propagation, transfers
-    qtty        units, dimensions, conversions, constants
-    cheby       interpolation, approximation, spectral numerics
+    tempoch           time scales, epochs, calendars, durations
+    qtty              units, dimensions, conversions, constants
+    affn              typed frames, centers, vectors, transforms
+    keplerian         conics, propagation, Lambert transfers
+    cheby             interpolation and spectral numerical primitives
+    principia         dynamics and force-model building blocks
+    optica            photometry and atmospheric/optical primitives
+    siderust-archive  datasets, manifests, checksums, provenance
 ```
-
-The foundational crates are intentionally reusable outside astronomy. The main `siderust` crate assembles them into higher-level workflows for observation, ephemeris, and orbit work.
 
 ---
 
-## What it is built for
+## Built for
 
 <table>
 <tr>
-<td width="50%">
+<td width="33%" valign="top">
 
-### Astronomy and observation
+### Astronomy
 
-- apparent positions and ephemeris-backed workflows
-- topocentric geometry
-- altitude and horizon searches
-- Sun, Moon, planet, asteroid, comet, and star computations
-- observatory and ground-station tooling
+- Ephemeris-backed workflows
+- Apparent positions
+- Sun, Moon, planets, stars
+- Altitude, azimuth, twilight, and observability windows
+- Observatory and ground-station tooling
 
 </td>
-<td width="50%">
+<td width="33%" valign="top">
 
-### Orbit and satellite engineering
+### Satellite engineering
 
-- frame-aware state handling
-- Keplerian propagation and transfer searches
-- satellite pass analysis
-- TLE/SGP4-oriented workflows
-- precise-orbit-determination research infrastructure
+- Typed state vectors
+- Frame-aware transformations
+- Keplerian propagation
+- TLE / SGP4 workflows
+- Pass analysis and mission geometry
+
+</td>
+<td width="33%" valign="top">
+
+### Research infrastructure
+
+- Reproducible datasets
+- Validation-oriented examples
+- Benchmarkable kernels
+- Rust-first APIs
+- C++, Python, and WASM front-ends
 
 </td>
 </tr>
@@ -114,47 +188,16 @@ The foundational crates are intentionally reusable outside astronomy. The main `
 
 ---
 
-## Install
+## Documentation and resources
 
-```bash
-cargo add siderust
-```
-
-For the lower-level building blocks:
-
-```bash
-cargo add qtty affn tempoch cheby
-```
-
-Use explicit versions for production systems and review feature flags in each repository before deploying binaries that depend on runtime datasets or optional backends.
-
----
-
-## Small example
-
-```rust
-use qtty::{Kilometer, Second};
-
-let radius = Kilometer::new(7_000.0);
-let dt = Second::new(60.0);
-let speed = radius / dt;
-
-println!("{}", speed);
-```
-
-The point is not syntax decoration. The point is making invalid scientific states harder to express.
-
----
-
-## Benchmarks, validation, and documentation
-
-Siderust publishes project documentation and public benchmark pages through the organization site.
-
-- Website: <https://siderust.org>
-- Projects: <https://siderust.org/en/projects/>
-- Benchmarks: <https://siderust.org/en/benchmarks/>
-- Main docs: <https://docs.rs/siderust>
-- Discussions: <https://github.com/orgs/Siderust/discussions>
+| Resource | Link |
+|---|---|
+| Website | [siderust.org](https://siderust.org) |
+| Project index | [siderust.org/en/projects](https://siderust.org/en/projects/) |
+| Benchmarks | [siderust.org/en/benchmarks](https://siderust.org/en/benchmarks/) |
+| Main Rust docs | [docs.rs/siderust](https://docs.rs/siderust) |
+| Rust packages | [crates.io search](https://crates.io/search?q=siderust) |
+| Discussions | [GitHub Discussions](https://github.com/orgs/Siderust/discussions) |
 
 ---
 
@@ -162,25 +205,17 @@ Siderust publishes project documentation and public benchmark pages through the 
 
 1. **Make units explicit.** Avoid APIs that rely on caller memory for meters vs. kilometers or degrees vs. radians.
 2. **Make frames explicit.** Coordinate-heavy code should not silently mix inertial, body-fixed, topocentric, geocentric, and heliocentric semantics.
-3. **Make time explicit.** Epochs, durations, calendars, and time scales need names and types, not anonymous `f64`s.
+3. **Make time explicit.** Epochs, durations, calendars, and time scales need names and types.
 4. **Keep boundaries clean.** Foundational crates should remain useful outside the main astronomy stack.
-5. **Measure performance honestly.** Benchmark scenarios should be reproducible, documented, and tied to validation data.
+5. **Measure performance honestly.** Benchmarks should be reproducible, documented, and tied to validation data.
 
 ---
 
 ## Contributing
 
-Useful contributions usually fall into one of these categories:
+Useful contributions include reference validation, numerical accuracy work, performance improvements, clearer examples, binding parity, packaging, reproducible datasets, and benchmark coverage.
 
-- reference validation against authoritative datasets,
-- numerical accuracy and performance improvements,
-- clearer examples and API documentation,
-- benchmark coverage,
-- C++, Python, and JavaScript binding parity,
-- packaging, release, and deployment reliability,
-- reproducible scientific workflows.
-
-For Rust repositories, start with the usual checks:
+For Rust repositories, start with:
 
 ```bash
 cargo fmt --all
@@ -188,7 +223,7 @@ cargo test --all-targets
 cargo clippy --all-targets -- -D warnings
 ```
 
-For C++, Python, and JavaScript repositories, follow the repository-specific build and test instructions.
+For C++, Python, and JavaScript repositories, follow the build instructions in each repository.
 
 ---
 
@@ -196,12 +231,11 @@ For C++, Python, and JavaScript repositories, follow the repository-specific bui
 
 Licensing is repository-specific. Each repository's `LICENSE` file is authoritative.
 
-Some repositories are permissively licensed, while core astronomy and satellite-mechanics components may use stronger copyleft terms. Review the target repository before using Siderust in proprietary or closed-source systems.
+Some packages are permissively licensed, while core astronomy and satellite-mechanics components may use stronger copyleft terms. Review the target repository before using Siderust in proprietary or closed-source systems.
 
 ---
 
 <div align="center">
-  <sub>
-    Siderust keeps scientific software explicit: units, frames, time, data, and assumptions.
-  </sub>
+  <strong>Siderust keeps scientific software explicit:</strong><br>
+  units, frames, time, data, assumptions.
 </div>
