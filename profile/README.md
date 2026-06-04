@@ -1,6 +1,4 @@
-<p align="center">
-  <strong>Precision astronomy & orbit-analysis libraries in Rust.</strong>
-</p>
+<h2 align="center" style="font-size: 2.5rem; margin: 1rem 0;"><strong>Precision astronomy & orbit-analysis libraries in Rust.</strong></h2>
 
 <p align="center">
   Ephemerides · Time scales · Typed frames · Units · Orbit workflows · Satellite engineering
