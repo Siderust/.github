@@ -1,48 +1,40 @@
 <div align="center">
-  <a href="https://siderust.org">
-    <img src="https://raw.githubusercontent.com/Siderust/siderust.github.io/main/public/logo.webp" alt="Siderust logo" width="420">
-  </a>
 
-  <br>
+# Siderust
 
-  <h1>Siderust</h1>
+**Rust libraries for precise astronomy, astrodynamics, ephemerides, coordinate systems, and satellite engineering.**
 
-  <p>
-    <strong>Rust libraries for precise astronomy, astrodynamics, ephemerides, coordinate systems, and satellite engineering.</strong>
-  </p>
+Type-safe units. Explicit reference frames. Scientific time. Reproducible numerics.
 
-  <p>
-    Type-safe units. Explicit reference frames. Scientific time. Reproducible numerics.
-  </p>
+<p>
+  <a href="https://siderust.org"><img alt="Website" src="https://img.shields.io/badge/siderust.org-111827?style=flat-square&logo=firefox-browser&logoColor=white"></a>
+  <a href="https://github.com/Siderust"><img alt="GitHub organization" src="https://img.shields.io/badge/GitHub-Siderust-111827?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://crates.io/search?q=siderust"><img alt="Crates.io packages" src="https://img.shields.io/badge/crates.io-packages-b7410e?style=flat-square&logo=rust&logoColor=white"></a>
+  <a href="https://docs.rs/siderust"><img alt="docs.rs" src="https://img.shields.io/badge/docs.rs-siderust-0f172a?style=flat-square&logo=readthedocs&logoColor=white"></a>
+  <a href="https://github.com/orgs/Siderust/discussions"><img alt="Discussions" src="https://img.shields.io/badge/discussions-open-1f2937?style=flat-square&logo=github&logoColor=white"></a>
+</p>
 
-  <p>
-    <a href="https://siderust.org"><img alt="Website" src="https://img.shields.io/badge/siderust.org-111827?style=flat-square&logo=firefox-browser&logoColor=white"></a>
-    <a href="https://github.com/Siderust"><img alt="GitHub organization" src="https://img.shields.io/badge/GitHub-Siderust-111827?style=flat-square&logo=github&logoColor=white"></a>
-    <a href="https://crates.io/search?q=siderust"><img alt="Crates.io" src="https://img.shields.io/badge/crates.io-packages-b7410e?style=flat-square&logo=rust&logoColor=white"></a>
-    <a href="https://docs.rs/siderust"><img alt="docs.rs" src="https://img.shields.io/badge/docs.rs-siderust-0f172a?style=flat-square&logo=readthedocs&logoColor=white"></a>
-    <a href="https://github.com/orgs/Siderust/discussions"><img alt="Discussions" src="https://img.shields.io/badge/discussions-open-1f2937?style=flat-square&logo=github&logoColor=white"></a>
-  </p>
 </div>
 
 ---
 
 ## What Siderust is
 
-Siderust is an open-source scientific-computing ecosystem for people building orbit-analysis tools, observatory software, satellite workflows, simulations, and research pipelines in Rust.
+Siderust is an open-source scientific-computing ecosystem for engineers, researchers, and maintainers building orbit-analysis tools, observatory software, satellite workflows, simulations, and reproducible research pipelines in Rust.
 
-The stack is designed around one constraint: **scientific meaning should be visible in code**. Units, epochs, time scales, reference frames, centers, and coordinate semantics are modeled explicitly instead of being carried as comments beside raw floating-point values.
+The stack is built around a simple rule: **scientific meaning should be visible in code**. Units, epochs, time scales, reference frames, centers, and coordinate semantics are modeled explicitly instead of being carried as comments beside raw floating-point values.
 
-<table>
-<tr>
-<td width="33%"><strong>Compile-time intent</strong><br>Quantities, frames, centers, and time concepts are represented by types wherever practical.</td>
-<td width="33%"><strong>Composable crates</strong><br>Numerics, quantities, time, geometry, and astronomy are split into focused libraries.</td>
-<td width="33%"><strong>Rust source of truth</strong><br>C++, JavaScript, and future bindings adapt the Rust model instead of reimplementing it.</td>
-</tr>
-</table>
+| Principle | What it means in practice |
+|---|---|
+| Compile-time intent | Quantities, frames, centers, and time concepts are represented by types wherever practical. |
+| Composable crates | Numerics, quantities, time, geometry, dynamics, and astronomy live in focused libraries that can be used independently. |
+| Rust source of truth | C++, Python, JavaScript, and WASM front-ends adapt the Rust model instead of reimplementing it. |
 
 ---
 
 ## Ecosystem
+
+### Core Rust crates
 
 | Project | Role | Links |
 |---|---|---|
@@ -58,31 +50,36 @@ The stack is designed around one constraint: **scientific meaning should be visi
 | Language | Projects |
 |---|---|
 | C++ | [`siderust-cpp`](https://github.com/Siderust/siderust-cpp), [`qtty-cpp`](https://github.com/Siderust/qtty-cpp), [`tempoch-cpp`](https://github.com/Siderust/tempoch-cpp) |
+| Python | [`siderust-py`](https://github.com/Siderust/siderust-py), [`qtty-py`](https://github.com/Siderust/qtty-py), [`tempoch-py`](https://github.com/Siderust/tempoch-py) |
 | JavaScript / WASM | [`siderust-js`](https://github.com/Siderust/siderust-js), [`qtty-js`](https://github.com/Siderust/qtty-js), [`tempoch-js`](https://github.com/Siderust/tempoch-js) |
+
+### Public resources
+
+| Resource | Link |
+|---|---|
+| Website | <https://siderust.org> |
+| Project index | <https://siderust.org/en/projects/> |
+| Benchmarks | <https://siderust.org/en/benchmarks/> |
+| Rust packages | <https://crates.io/search?q=siderust> |
+| Discussions | <https://github.com/orgs/Siderust/discussions> |
 
 ---
 
-## Architecture
+## How the crates fit together
 
 ```text
-                                 siderust
-          astronomy · ephemerides · observatories · satellites · POD
-                                     │
-       ┌─────────────────────────────┼─────────────────────────────┐
-       │                             │                             │
-    tempoch                        affn                       keplerian
- scientific time            typed affine geometry          two-body dynamics
-       │                             │                             │
-       └─────────────────────────────┴─────────────┬───────────────┘
-                                                   │
-                                                 qtty
-                                  physical quantities · units · dimensions
+siderust
+  astronomy · ephemerides · observations · satellites
 
-                                  cheby
-                    interpolation · approximation · spectral numerics
+  uses:
+    tempoch     scientific time, epochs, calendars, durations
+    affn        typed frames, centers, positions, vectors, transforms
+    keplerian   two-body dynamics, elements, propagation, transfers
+    qtty        units, dimensions, conversions, constants
+    cheby       interpolation, approximation, spectral numerics
 ```
 
-The foundational crates are intentionally reusable outside astronomy. The main `siderust` crate assembles them into higher-level workflows for real observation and orbit work.
+The foundational crates are intentionally reusable outside astronomy. The main `siderust` crate assembles them into higher-level workflows for observation, ephemeris, and orbit work.
 
 ---
 
@@ -179,7 +176,7 @@ Useful contributions usually fall into one of these categories:
 - numerical accuracy and performance improvements,
 - clearer examples and API documentation,
 - benchmark coverage,
-- C++/JavaScript binding parity,
+- C++, Python, and JavaScript binding parity,
 - packaging, release, and deployment reliability,
 - reproducible scientific workflows.
 
@@ -191,13 +188,13 @@ cargo test --all-targets
 cargo clippy --all-targets -- -D warnings
 ```
 
-For C++ and JavaScript repositories, follow the repository-specific build and test instructions.
+For C++, Python, and JavaScript repositories, follow the repository-specific build and test instructions.
 
 ---
 
 ## Licensing
 
-Licensing is repository-specific. Each repository’s `LICENSE` file is authoritative.
+Licensing is repository-specific. Each repository's `LICENSE` file is authoritative.
 
 Some repositories are permissively licensed, while core astronomy and satellite-mechanics components may use stronger copyleft terms. Review the target repository before using Siderust in proprietary or closed-source systems.
 
