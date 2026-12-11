@@ -40,6 +40,9 @@ def replace_field(spec):
     value = match.group("version")
     kind = spec.get("kind", "semver")
     def encode(version):
+        if kind in {"major", "minor", "patch", "major_minor"}:
+            parts = version.split(".")
+            return ".".join(parts[:2]) if kind == "major_minor" else parts[{"major": 0, "minor": 1, "patch": 2}[kind]]
         if kind == "abi":
             major, minor, patch = map(int, version.split("."))
             if minor > 99 or patch > 99:
@@ -48,6 +51,9 @@ def replace_field(spec):
         if kind == "abi_expression":
             major, minor, patch = version.split(".")
             return f"{major} * 10000 + {minor} * 100 + {patch}"
+        if kind == "abi_expression_compact":
+            major, minor, patch = version.split(".")
+            return f"{major}*10000 + {minor}*100 + {patch}"
         return version
     allowed = {encode(OLD), encode(NEW), *spec.get("legacy_values", [])}
     if value not in allowed:
