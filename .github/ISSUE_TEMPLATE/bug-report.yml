@@ -1,0 +1,17 @@
+name: Bug report
+description: Report a reproducible problem with this project.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Explain what you observed and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example, the affected version, and any relevant environment details.
+    validations:
+      required: true

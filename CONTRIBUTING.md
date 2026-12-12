@@ -1,5 +1,5 @@
-# Contributing
+# Contributing to Siderust
 
-Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) in English. Install `uv tool install commitizen==4.20.1` and use `cz commit` locally. CI validates PR titles. Preserve the title and meaningful body when squash merging.
+Use English [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commits and PR titles. Fill in the organization PR template with your motivation, validation evidence, and any breaking changes or migration steps. Projects can document additional requirements in their own contribution guides.
 
-See [the organization-wide release convention](RELEASES.md). This infrastructure repository is not a versioned package; only the commit convention applies.
+This repository maintains the organization profile and GitHub community defaults. It is unversioned. See the [shared governance policy](https://github.com/Siderust/DevOps/blob/main/docs/governance.md) for contribution checks and the [DevOps release guide](https://github.com/Siderust/DevOps#local-development-and-releases) for projects that publish releases.
